@@ -1,0 +1,5 @@
+<resources>
+    <color name="line_cobalt">#1643E8</color>
+    <color name="signal_yellow">#FFD928</color>
+    <color name="voice_black">#111111</color>
+</resources>

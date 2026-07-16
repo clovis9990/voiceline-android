@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">VoiceLine L-frame layout device</title>
+  <desc id="desc">A cobalt L-shaped frame with a yellow square marker.</desc>
+  <rect width="1200" height="600" fill="#fff"/>
+  <path d="M180 100v390h820" fill="none" stroke="#1643E8" stroke-width="42"/>
+  <rect x="385" y="155" width="42" height="42" fill="#FFD928"/>
+</svg>

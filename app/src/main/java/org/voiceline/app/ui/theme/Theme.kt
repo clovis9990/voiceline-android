@@ -1,0 +1,57 @@
+package org.voiceline.app.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+val LineCobalt = Color(0xFF1643E8)
+val SignalYellow = Color(0xFFFFD928)
+val VoiceBlack = Color(0xFF111111)
+val ClearWhite = Color(0xFFFFFFFF)
+val QuietBlue = Color(0xFFEEF3FF)
+val SoftGrey = Color(0xFFF4F5F7)
+val SuccessGreen = Color(0xFF159455)
+val DangerRed = Color(0xFFE63746)
+val MutedText = Color(0xFF626875)
+
+private val LightColors = lightColorScheme(
+    primary = LineCobalt,
+    onPrimary = ClearWhite,
+    primaryContainer = QuietBlue,
+    onPrimaryContainer = VoiceBlack,
+    secondary = SignalYellow,
+    onSecondary = VoiceBlack,
+    background = ClearWhite,
+    onBackground = VoiceBlack,
+    surface = ClearWhite,
+    onSurface = VoiceBlack,
+    surfaceVariant = SoftGrey,
+    onSurfaceVariant = MutedText,
+    error = DangerRed
+)
+
+private val VoiceLineTypography = Typography(
+    displaySmall = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 36.sp, lineHeight = 42.sp),
+    headlineLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 36.sp),
+    headlineMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
+    titleLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 26.sp),
+    titleMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
+    bodyLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
+    bodyMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+    labelLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 18.sp)
+)
+
+@Composable
+fun VoiceLineTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = LightColors,
+        typography = VoiceLineTypography,
+        content = content
+    )
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">VoiceLine app icon</title>
+  <desc id="desc">Cobalt rounded square containing a white L frame, a white i and a yellow square dot.</desc>
+  <rect width="512" height="512" rx="92" fill="#1643E8"/>
+  <path d="M118 102v304h286" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="255" y="196" width="34" height="166" fill="#fff"/>
+  <rect x="255" y="132" width="34" height="34" fill="#FFD928"/>
+</svg>

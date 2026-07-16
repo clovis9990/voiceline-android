@@ -1,0 +1,31 @@
+{
+  "brand": "VoiceLine",
+  "version": "1.0",
+  "colors": {
+    "line_cobalt": "#1643E8",
+    "signal_yellow": "#FFD928",
+    "voice_black": "#111111",
+    "clear_white": "#FFFFFF",
+    "quiet_blue": "#EEF3FF",
+    "soft_grey": "#F4F5F7"
+  },
+  "typography": {
+    "primary": "Manrope",
+    "fallback": "Inter, Arial, sans-serif"
+  },
+  "spacing": {
+    "base_px": 8,
+    "clear_space": "2x, where x equals the L-frame stroke width"
+  },
+  "minimum_size": {
+    "horizontal_digital_px": 160,
+    "horizontal_print_mm": 35,
+    "app_icon_digital_px": 24
+  },
+  "color_ratio": {
+    "clear_white": 60,
+    "line_cobalt": 25,
+    "voice_black": 10,
+    "signal_yellow": 5
+  }
+}
