@@ -21,7 +21,7 @@ import org.voiceline.app.ui.theme.*
 @Composable
 fun JourneyScreen(nav: NavHostController, spec: ScreenSpec) {
     ScreenColumn {
-        BrandHeader(spec.header, onBack = if (spec.allowBack) nav::popBackStack else null, showProfile = spec.showProfile)
+        BrandHeader(spec.header, onBack = if (spec.allowBack) ({ nav.popBackStack() }) else null, showProfile = spec.showProfile)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(20.dp),
@@ -57,7 +57,7 @@ fun JourneyScreen(nav: NavHostController, spec: ScreenSpec) {
                 PrimaryButton(spec.primaryLabel, { nav.navigate(spec.nextRoute) })
                 if (spec.secondaryLabel != null) {
                     Spacer(Modifier.height(10.dp))
-                    SecondaryButton(spec.secondaryLabel, nav::popBackStack)
+                    SecondaryButton(spec.secondaryLabel, { nav.popBackStack() })
                 }
                 Spacer(Modifier.height(20.dp))
             }
@@ -68,7 +68,7 @@ fun JourneyScreen(nav: NavHostController, spec: ScreenSpec) {
 @Composable
 fun ScreenIndexScreen(nav: NavHostController, specs: List<ScreenSpec>) {
     ScreenColumn {
-        BrandHeader("MVP screen index", nav::popBackStack)
+        BrandHeader("MVP screen index", { nav.popBackStack() })
         LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item { BrandHero("QA & DEMO", "48 linked screens", "Open any accepted client, provider, consultation or admin destination.") }
             specs.groupBy { it.section }.forEach { (section, group) ->

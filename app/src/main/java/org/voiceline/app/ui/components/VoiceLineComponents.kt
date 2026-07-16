@@ -98,7 +98,17 @@ fun VoiceLineCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, 
 }
 
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun PrimaryButton(text: String, onClick: () -> Unit) {
+    PrimaryButton(text, onClick, Modifier, true)
+}
+
+@Composable
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier) {
+    PrimaryButton(text, onClick, modifier, true)
+}
+
+@Composable
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier, enabled: Boolean) {
     Button(
         onClick = onClick,
         enabled = enabled,
@@ -109,7 +119,12 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 }
 
 @Composable
-fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SecondaryButton(text: String, onClick: () -> Unit) {
+    SecondaryButton(text, onClick, Modifier)
+}
+
+@Composable
+fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier) {
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().height(52.dp),

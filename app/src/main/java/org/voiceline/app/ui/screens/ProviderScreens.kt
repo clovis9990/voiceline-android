@@ -63,7 +63,7 @@ private fun ProviderAgenda(time: String, alias: String, reason: String, status: 
 @Composable
 fun SessionBriefingScreen(nav: NavHostController) {
     ScreenColumn {
-        BrandHeader("Session briefing", nav::popBackStack)
+        BrandHeader("Session briefing", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             Text("Your next consultation", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
@@ -94,7 +94,7 @@ fun ClinicalNotesScreen(nav: NavHostController) {
     var notes by remember { mutableStateOf("Client seeking contraception advice. Discussed options, side effects and access.") }
     var assessment by remember { mutableStateOf("No immediate clinical concerns. Client feels informed and comfortable.") }
     ScreenColumn {
-        BrandHeader("Clinical notes", nav::popBackStack)
+        BrandHeader("Clinical notes", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             VoiceLineCard { Row(verticalAlignment = Alignment.CenterVertically) { InitialsAvatar("R"); Spacer(Modifier.width(12.dp)); Column(Modifier.weight(1f)) { Text("River23 • Call active", style = MaterialTheme.typography.titleMedium); Text("Secure • 22:17", color = SuccessGreen) }; Icon(Icons.Outlined.Videocam, null, tint = LineCobalt) } }
             Spacer(Modifier.height(12.dp)); StatusPill("Autosaved • Provider only", LineCobalt)
@@ -102,7 +102,7 @@ fun ClinicalNotesScreen(nav: NavHostController) {
             Spacer(Modifier.height(12.dp)); NoteField("Assessment", assessment) { assessment = it }
             Spacer(Modifier.height(12.dp)); NoteField("Advice", "Discussed LARC, pill and emergency contraception.") {}
             Spacer(Modifier.height(12.dp)); NoteField("Follow-up", "Client to reach out if needed.") {}
-            Spacer(Modifier.height(18.dp)); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { SecondaryButton("Save draft", nav::popBackStack, Modifier.weight(1f)); PrimaryButton("Complete", { nav.navigate(Routes.ProviderHome) { popUpTo(Routes.ProviderHome) { inclusive = false } } }, Modifier.weight(1f)) }
+            Spacer(Modifier.height(18.dp)); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { SecondaryButton("Save draft", { nav.popBackStack() }, Modifier.weight(1f)); PrimaryButton("Complete", { nav.navigate(Routes.ProviderHome) { popUpTo(Routes.ProviderHome) { inclusive = false } } }, Modifier.weight(1f)) }
         }
     }
 }

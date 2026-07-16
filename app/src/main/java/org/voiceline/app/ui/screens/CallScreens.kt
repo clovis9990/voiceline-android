@@ -32,7 +32,7 @@ import org.voiceline.app.ui.theme.*
 @Composable
 fun DeviceCheckScreen(nav: NavHostController) {
     ScreenColumn {
-        BrandHeader("Device check", nav::popBackStack)
+        BrandHeader("Device check", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             Text("Let's make sure everything is ready for your consultation.", color = MutedText)
             Spacer(Modifier.height(14.dp))
@@ -66,7 +66,7 @@ fun PermissionsScreen(nav: NavHostController) {
         nav.navigate(Routes.Waiting) { popUpTo(Routes.Permissions) { inclusive = true } }
     }
     ScreenColumn {
-        BrandHeader("Permissions needed", nav::popBackStack)
+        BrandHeader("Permissions needed", { nav.popBackStack() })
         Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("We need access to your camera and microphone", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
             Text("This helps you have a smooth, secure consultation with your provider.", color = MutedText, textAlign = TextAlign.Center)
@@ -88,7 +88,7 @@ fun WaitingRoomScreen(nav: NavHostController) {
     var seconds by remember { mutableIntStateOf(134) }
     LaunchedEffect(Unit) { while (true) { delay(1000); seconds++ } }
     ScreenColumn {
-        BrandHeader("Private waiting room", nav::popBackStack)
+        BrandHeader("Private waiting room", { nav.popBackStack() })
         Column(Modifier.fillMaxSize().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(32.dp))
             CircularProgressIndicator(color = LineCobalt, strokeWidth = 3.dp, modifier = Modifier.size(54.dp))
@@ -177,7 +177,7 @@ fun SafetySupportScreen(nav: NavHostController) {
         CameraPlaceholder("Active consultation", "AO", Modifier.fillMaxSize(), dark = true)
         Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), color = Color.White) {
             Column(Modifier.padding(20.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { IconButton(nav::popBackStack) { Icon(Icons.Outlined.Close, "Close") } }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { IconButton({ nav.popBackStack() }) { Icon(Icons.Outlined.Close, "Close") } }
                 Text("Need support right now?", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Text("You're in control. Choose what feels right for you.", color = MutedText, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(18.dp))
