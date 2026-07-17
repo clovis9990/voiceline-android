@@ -94,9 +94,13 @@ val VoiceLineScreens = listOf(
 @Composable
 fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
     NavHost(navController, startDestination = Routes.Splash) {
-        val interactive = setOf(Routes.DeviceCheck, Routes.Permissions, Routes.Waiting, Routes.LiveCall, Routes.Connection, Routes.Safety, Routes.Complete, Routes.Briefing, Routes.ProviderCall, Routes.ClinicalComplete)
+        val entry = VoiceLineScreens.filter { it.number in 1..8 }.map { it.route }.toSet()
+        val interactive = entry + setOf(Routes.DeviceCheck, Routes.Permissions, Routes.Waiting, Routes.LiveCall, Routes.Connection, Routes.Safety, Routes.Complete, Routes.Briefing, Routes.ProviderCall, Routes.ClinicalComplete)
         VoiceLineScreens.filterNot { it.route in interactive }.forEach { spec ->
             composable(spec.route) { JourneyScreen(navController, spec) }
+        }
+        VoiceLineScreens.filter { it.number in 1..8 }.forEach { spec ->
+            composable(spec.route) { FunctionalEntryScreen(navController, spec) }
         }
         composable(Routes.DeviceCheck) { DeviceCheckScreen(navController) }
         composable(Routes.Permissions) { PermissionsScreen(navController) }

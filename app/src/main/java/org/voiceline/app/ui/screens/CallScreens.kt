@@ -113,13 +113,18 @@ fun LiveCallScreen(nav: NavHostController, providerMode: Boolean) {
     var mic by remember { mutableStateOf(true) }
     var camera by remember { mutableStateOf(true) }
     var speaker by remember { mutableStateOf(true) }
+    var showMore by remember { mutableStateOf(false) }
     var seconds by remember { mutableIntStateOf(1122) }
     LaunchedEffect(Unit) { while (true) { delay(1000); seconds++ } }
     Box(Modifier.fillMaxSize().background(Color(0xFF171A21)).windowInsetsPadding(WindowInsets.safeDrawing)) {
         CameraPlaceholder(if (providerMode) "River23" else "Dr Amina Okafor", if (providerMode) "R" else "AO", Modifier.fillMaxSize(), dark = true)
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             StatusPill("Secure • Private", SuccessGreen)
-            Text("%02d:%02d".format(seconds / 60, seconds % 60), color = Color.White, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("%02d:%02d".format(seconds / 60, seconds % 60), color = Color.White, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.width(10.dp))
+                TextButton(onClick = { nav.navigate(Routes.Welcome) { popUpTo(0) } }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text("Quick exit") }
+            }
         }
         CameraPlaceholder(if (providerMode) "You" else "You", if (providerMode) "AO" else "R", Modifier.align(Alignment.TopEnd).padding(top = 70.dp, end = 16.dp).size(105.dp, 145.dp), dark = false)
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(16.dp)) {
@@ -135,12 +140,16 @@ fun LiveCallScreen(nav: NavHostController, providerMode: Boolean) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 CallControl(if (mic) Icons.Outlined.Mic else Icons.Outlined.MicOff, "Mic", mic) { mic = !mic }
                 CallControl(if (camera) Icons.Outlined.Videocam else Icons.Outlined.VideocamOff, "Camera", camera) { camera = !camera }
-                CallControl(Icons.Outlined.VolumeUp, "Speaker", speaker) { speaker = !speaker }
-                CallControl(Icons.Outlined.ChatBubbleOutline, "Chat", true) { nav.navigate(Routes.Connection) }
-                if (providerMode) CallControl(Icons.Outlined.Shield, "Safety", true) { nav.navigate(Routes.Safety) }
+                CallControl(if (providerMode) Icons.Outlined.Description else Icons.Outlined.MoreHoriz, if (providerMode) "Notes" else "More", true) { if (providerMode) nav.navigate(Routes.Notes) else showMore = true }
                 CallControl(Icons.Filled.CallEnd, "End", false, DangerRed) { nav.navigate(if (providerMode) Routes.Notes else Routes.Complete) { popUpTo(if (providerMode) Routes.ProviderCall else Routes.LiveCall) { inclusive = true } } }
             }
         }
+        if (showMore) AlertDialog(
+            onDismissRequest = { showMore = false },
+            title = { Text("Consultation options") },
+            text = { Column { TextButton(onClick = { speaker = !speaker }) { Text(if (speaker) "Use earpiece" else "Use speaker") }; TextButton(onClick = { showMore = false; nav.navigate(Routes.Connection) }) { Text("Open private chat") }; TextButton(onClick = { showMore = false; nav.navigate(Routes.Safety) }) { Text("Safety support") } } },
+            confirmButton = { TextButton(onClick = { showMore = false }) { Text("Close") } }
+        )
     }
 }
 

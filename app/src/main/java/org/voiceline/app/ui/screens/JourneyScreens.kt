@@ -26,14 +26,17 @@ private val icons = listOf(Icons.Outlined.Shield, Icons.Outlined.HealthAndSafety
 fun JourneyScreen(nav: NavHostController, spec: ScreenSpec) {
     ScreenColumn {
         BrandHeader(spec.header, onBack = if (spec.allowBack) ({ nav.popBackStack() }) else null, showProfile = spec.showProfile)
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Scaffold(
+            containerColor = Color.White,
+            bottomBar = { if (spec.section != "ENTRY & PRIVACY") RoleBottomBar(nav, spec) }
+        ) { scaffoldPadding -> LazyColumn(Modifier.fillMaxSize().padding(scaffoldPadding), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item { ScreenIntroduction(spec) }
             when (spec.section) {
                 "CLIENT CARE", "PROVIDER WORKSPACE", "ADMIN & GOVERNANCE" -> {
-                    spec.cards.chunked(2).forEachIndexed { rowIndex, row ->
+                    spec.cards.chunked(2).forEach { row ->
                         item {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                row.forEachIndexed { column, card -> DashboardTile(card, icons[(rowIndex * 2 + column) % icons.size], Modifier.weight(1f)) }
+                                row.forEach { card -> DashboardTile(card, Modifier.weight(1f)) }
                                 if (row.size == 1) Spacer(Modifier.weight(1f))
                             }
                         }
@@ -57,7 +60,35 @@ fun JourneyScreen(nav: NavHostController, spec: ScreenSpec) {
                 }
                 Spacer(Modifier.height(24.dp))
             }
-        }
+        } }
+    }
+}
+
+private data class NavDestination(val label: String, val route: String, val icon: ImageVector)
+
+@Composable
+private fun RoleBottomBar(nav: NavHostController, spec: ScreenSpec) {
+    val destinations = when {
+        spec.section.startsWith("CLIENT") -> listOf(
+            NavDestination("Home", Routes.ClientHome, Icons.Outlined.Home), NavDestination("Find care", Routes.Providers, Icons.Outlined.Search),
+            NavDestination("My care", Routes.Appointments, Icons.Outlined.CalendarMonth), NavDestination("Privacy", Routes.Profile, Icons.Outlined.Lock)
+        )
+        spec.section.startsWith("PROVIDER") -> listOf(
+            NavDestination("Home", Routes.ProviderHome, Icons.Outlined.Home), NavDestination("Queue", Routes.ProviderQueue, Icons.Outlined.List),
+            NavDestination("Follow-ups", Routes.FollowUps, Icons.Outlined.EventNote), NavDestination("Resources", Routes.Resources, Icons.Outlined.MenuBook)
+        )
+        else -> listOf(
+            NavDestination("Overview", Routes.AdminHome, Icons.Outlined.Dashboard), NavDestination("Safety", Routes.SafetyCentre, Icons.Outlined.Shield),
+            NavDestination("Users", Routes.UserManagement, Icons.Outlined.PeopleOutline), NavDestination("Services", Routes.Services, Icons.Outlined.Tune)
+        )
+    }
+    NavigationBar(containerColor = Color.White, tonalElevation = 4.dp) {
+        destinations.forEach { item -> NavigationBarItem(
+            selected = spec.route == item.route,
+            onClick = { if (spec.route != item.route) nav.navigate(item.route) { launchSingleTop = true } },
+            icon = { Icon(item.icon, item.label) }, label = { Text(item.label) },
+            colors = NavigationBarItemDefaults.colors(selectedIconColor = LineCobalt, selectedTextColor = LineCobalt, indicatorColor = QuietBlue, unselectedIconColor = MutedText, unselectedTextColor = MutedText)
+        ) }
     }
 }
 
@@ -75,15 +106,19 @@ private fun ScreenIntroduction(spec: ScreenSpec) {
 @Composable
 private fun DetailRow(card: Triple<String, String, String?>, icon: ImageVector, index: Int) {
     VoiceLineCard {
-        InfoRow(icon, card.first, card.second, if (index % 2 == 0) LineCobalt else Color(0xFFB48E00), card.third)
+        if (index == 0) InfoRow(icon, card.first, card.second, LineCobalt, card.third)
+        else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) { Text(card.first, style = MaterialTheme.typography.titleMedium); Text(card.second, style = MaterialTheme.typography.bodyMedium, color = MutedText) }
+            card.third?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = LineCobalt) }
+        }
     }
 }
 
 @Composable
-private fun DashboardTile(card: Triple<String, String, String?>, icon: ImageVector, modifier: Modifier) {
+private fun DashboardTile(card: Triple<String, String, String?>, modifier: Modifier) {
     Surface(modifier.heightIn(min = 142.dp), shape = RoundedCornerShape(18.dp), color = if (card.third == "Priority") Color(0xFFFFF1F1) else QuietBlue) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Icon(icon, null, tint = LineCobalt, modifier = Modifier.size(25.dp))
+            Box(Modifier.size(10.dp).background(SignalYellow, RoundedCornerShape(2.dp)))
             Spacer(Modifier.height(18.dp))
             Text(card.first, style = MaterialTheme.typography.titleMedium)
             Text(card.second, style = MaterialTheme.typography.bodyMedium, color = MutedText)
