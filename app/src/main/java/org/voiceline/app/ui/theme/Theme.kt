@@ -20,7 +20,8 @@ val QuietBlue = Color(0xFFEEF3FF)
 val SoftGrey = Color(0xFFF4F5F7)
 val SuccessGreen = Color(0xFF159455)
 val DangerRed = Color(0xFFE63746)
-val MutedText = Color(0xFF626875)
+// Dark enough to remain legible on inexpensive/low-contrast phone displays.
+val MutedText = Color(0xFF424957)
 
 private val LightColors = lightColorScheme(
     primary = LineCobalt,
@@ -46,8 +47,8 @@ private val VoiceLineTypography = Typography(
     headlineMedium = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
     titleLarge = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 26.sp),
     titleMedium = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
-    bodyLarge = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
-    bodyMedium = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+    bodyLarge = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Medium, fontSize = 16.sp, lineHeight = 24.sp),
+    bodyMedium = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp),
     labelLarge = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 18.sp)
 )
 

@@ -109,6 +109,6 @@ fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
         composable(Routes.ProviderCall) { LiveCallScreen(navController, providerMode = true) }
         composable(Routes.ClinicalComplete) { ClinicalNotesScreen(navController) }
         composable(Routes.Index) { ScreenIndexScreen(navController, VoiceLineScreens) }
-        composable(Routes.Role) { ScreenIndexScreen(navController, VoiceLineScreens) }
+        composable(Routes.Role) { RoleGatewayScreen(navController) }
     }
 }
