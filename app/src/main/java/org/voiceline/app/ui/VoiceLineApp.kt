@@ -2,6 +2,8 @@ package org.voiceline.app.ui
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -21,8 +23,8 @@ object Routes {
     const val SecureBriefing="provider-call/secure-briefing"; const val SecureJoining="provider-call/secure-joining"; const val SecureCall="provider-call/secure-live"; const val ClinicalComplete="provider-call/clinical-complete"
     const val AdminHome="admin/overview"; const val Verification="admin/verification"; const val SafetyCentre="admin/safety"; const val Services="admin/services"
     const val UserManagement="admin/users"; const val Analytics="admin/analytics"; const val AuditLog="admin/audit-log"; const val Incident="admin/incident"
-    const val Role="role"; const val Messages="client/care-summary"; const val Index="screen-index"
-    fun signIn(role: UserRole) = SignIn
+    const val Role="role"; const val RoleSignIn="entry/sign-in/{role}"; const val Messages="client/messages"; const val Index="screen-index"
+    fun signIn(role: UserRole) = "entry/sign-in/${role.name.lowercase()}"
 }
 
 data class ScreenSpec(
@@ -94,14 +96,51 @@ val VoiceLineScreens = listOf(
 @Composable
 fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
     NavHost(navController, startDestination = Routes.Splash) {
-        val entry = VoiceLineScreens.filter { it.number in 1..8 }.map { it.route }.toSet()
-        val interactive = entry + setOf(Routes.DeviceCheck, Routes.Permissions, Routes.Waiting, Routes.LiveCall, Routes.Connection, Routes.Safety, Routes.Complete, Routes.Briefing, Routes.ProviderCall, Routes.ClinicalComplete)
-        VoiceLineScreens.filterNot { it.route in interactive }.forEach { spec ->
+        val entryRoutes = VoiceLineScreens.filter { it.number in 1..8 }.map { it.route }.toSet()
+        val purposeBuiltRoutes = setOf(
+            Routes.ClientHome, Routes.Providers, Routes.Appointments, Routes.Messages, Routes.Profile,
+            Routes.ProviderHome, Routes.AdminHome, Routes.Verification, Routes.SafetyCentre, Routes.Services
+        )
+        val interactiveRoutes = setOf(
+            Routes.DeviceCheck, Routes.Permissions, Routes.Waiting, Routes.LiveCall,
+            Routes.Connection, Routes.Safety, Routes.Complete, Routes.Briefing,
+            Routes.ProviderCall, Routes.ClinicalComplete
+        )
+        val explicitlyRegistered = entryRoutes + purposeBuiltRoutes + interactiveRoutes
+
+        VoiceLineScreens.filterNot { it.route in explicitlyRegistered }.forEach { spec ->
             composable(spec.route) { JourneyScreen(navController, spec) }
         }
         VoiceLineScreens.filter { it.number in 1..8 }.forEach { spec ->
             composable(spec.route) { FunctionalEntryScreen(navController, spec) }
         }
+
+        composable(
+            route = Routes.RoleSignIn,
+            arguments = listOf(navArgument("role") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val role = when (backStackEntry.arguments?.getString("role")) {
+                "provider" -> UserRole.PROVIDER
+                "admin" -> UserRole.ADMIN
+                else -> UserRole.CLIENT
+            }
+            val signInSpec = VoiceLineScreens.first { it.number == 4 }
+            FunctionalEntryScreen(navController, signInSpec, role)
+        }
+
+        composable(Routes.ClientHome) { ClientHomeScreen(navController) }
+        composable(Routes.Providers) { ProvidersScreen(navController) }
+        composable(Routes.Appointments) { AppointmentsScreen(navController) }
+        composable(Routes.Messages) { MessagesScreen(navController) }
+        composable(Routes.Profile) { ProfileScreen(navController) }
+
+        composable(Routes.ProviderHome) { ProviderHomeScreen(navController) }
+
+        composable(Routes.AdminHome) { AdminHomeScreen(navController) }
+        composable(Routes.Verification) { VerificationScreen(navController) }
+        composable(Routes.SafetyCentre) { SafetyCentreScreen(navController) }
+        composable(Routes.Services) { ServiceControlsScreen(navController) }
+
         composable(Routes.DeviceCheck) { DeviceCheckScreen(navController) }
         composable(Routes.Permissions) { PermissionsScreen(navController) }
         composable(Routes.Waiting) { WaitingRoomScreen(navController) }
@@ -112,6 +151,7 @@ fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
         composable(Routes.Briefing) { SessionBriefingScreen(navController) }
         composable(Routes.ProviderCall) { LiveCallScreen(navController, providerMode = true) }
         composable(Routes.ClinicalComplete) { ClinicalNotesScreen(navController) }
+
         composable(Routes.Index) { ScreenIndexScreen(navController, VoiceLineScreens) }
         composable(Routes.Role) { RoleGatewayScreen(navController) }
     }
