@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import org.voiceline.app.model.UserRole
 import org.voiceline.app.ui.Routes
 import org.voiceline.app.ui.ScreenSpec
 import org.voiceline.app.ui.components.*
@@ -163,9 +164,9 @@ fun RoleGatewayScreen(nav: NavHostController) {
         BrandHeader("Choose workspace", { nav.popBackStack() }, showProfile = false)
         LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item { ScreenIntroduction(ScreenSpec(0,"","ACCESS","","Where do you want to go?","Choose a role to test its complete journey.",emptyList(),"","")) }
-            item { RoleCard("Client", "Care discovery, booking and private consultations", Icons.Outlined.PersonOutline, 16) { nav.navigate(Routes.ClientHome) } }
-            item { RoleCard("Healthcare provider", "Queue, clinical tools and provider video flow", Icons.Outlined.HealthAndSafety, 16) { nav.navigate(Routes.ProviderHome) } }
-            item { RoleCard("Administrator", "Verification, safety, services and governance", Icons.Outlined.AdminPanelSettings, 8) { nav.navigate(Routes.AdminHome) } }
+            item { RoleCard("Client", "Care discovery, booking and private consultations", Icons.Outlined.PersonOutline, 16) { nav.navigate(Routes.signIn(UserRole.CLIENT)) } }
+            item { RoleCard("Healthcare provider", "Queue, clinical tools and provider video flow", Icons.Outlined.HealthAndSafety, 16) { nav.navigate(Routes.signIn(UserRole.PROVIDER)) } }
+            item { RoleCard("Administrator", "Verification, safety, services and governance", Icons.Outlined.AdminPanelSettings, 8) { nav.navigate(Routes.signIn(UserRole.ADMIN)) } }
             item { SecondaryButton("Browse all 48 numbered screens") { nav.navigate(Routes.Index) } }
         }
     }
