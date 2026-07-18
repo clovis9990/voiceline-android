@@ -17,15 +17,16 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.voiceline.app.model.UserRole
 import org.voiceline.app.ui.Routes
 import org.voiceline.app.ui.ScreenSpec
 import org.voiceline.app.ui.components.*
 import org.voiceline.app.ui.theme.*
 
 @Composable
-fun FunctionalEntryScreen(nav: NavHostController, spec: ScreenSpec) {
+fun FunctionalEntryScreen(nav: NavHostController, spec: ScreenSpec, role: UserRole? = null) {
     when (spec.number) {
-        4 -> SignInForm(nav)
+        4 -> SignInForm(nav, role)
         5 -> PinForm(nav)
         6 -> ConsentForm(nav)
         8 -> NotificationPrivacyForm(nav)
@@ -54,7 +55,7 @@ private fun EntryInformationScreen(nav: NavHostController, spec: ScreenSpec) {
 }
 
 @Composable
-private fun SignInForm(nav: NavHostController) {
+private fun SignInForm(nav: NavHostController, role: UserRole?) {
     var identity by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var submitted by remember { mutableStateOf(false) }
@@ -68,7 +69,21 @@ private fun SignInForm(nav: NavHostController) {
         Spacer(Modifier.height(20.dp))
         PrimaryButton(if (loading) "Signing in…" else "Sign in", {
             submitted = true
-            if (valid && !loading) { loading = true; scope.launch { delay(600); nav.navigate(Routes.CreatePin) } }
+            if (valid && !loading) {
+                loading = true
+                scope.launch {
+                    delay(600)
+                    val destination = when (role) {
+                        UserRole.PROVIDER -> Routes.ProviderHome
+                        UserRole.ADMIN -> Routes.AdminHome
+                        else -> if (role == UserRole.CLIENT) Routes.ClientHome else Routes.CreatePin
+                    }
+                    nav.navigate(destination) {
+                        if (role != null) popUpTo(nav.graph.id) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
+            }
         }, Modifier, !loading)
         TextButton(onClick = { }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Use a one-time code") }
         TextButton(onClick = { nav.navigate(Routes.Role) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Switch workspace") }
