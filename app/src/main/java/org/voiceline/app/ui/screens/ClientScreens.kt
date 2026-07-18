@@ -177,7 +177,7 @@ fun ProfileScreen(nav: NavHostController) = ClientScaffold(nav, Routes.Profile) 
             item { VoiceLineCard { InfoRow(Icons.Outlined.Language, "Language", "English") } }
             item { VoiceLineCard { InfoRow(Icons.Outlined.Notifications, "Notifications", "Discreet reminders enabled") } }
             item { VoiceLineCard { InfoRow(Icons.Outlined.HelpOutline, "Help and support", "Contact VoiceLine safely") } }
-            item { SecondaryButton("Sign out") { nav.navigate(Routes.Welcome) { popUpTo(0) } } }
+            item { SecondaryButton("Sign out") { nav.navigate(Routes.Welcome) { popUpTo(nav.graph.id) { inclusive = true }; launchSingleTop = true } } }
         }
     }
 }
