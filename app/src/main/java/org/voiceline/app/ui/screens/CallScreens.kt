@@ -123,7 +123,7 @@ fun LiveCallScreen(nav: NavHostController, providerMode: Boolean) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("%02d:%02d".format(seconds / 60, seconds % 60), color = Color.White, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.width(10.dp))
-                TextButton(onClick = { nav.navigate(Routes.Welcome) { popUpTo(0) } }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text("Quick exit") }
+                TextButton(onClick = { nav.navigate(Routes.Welcome) { popUpTo(nav.graph.id) { inclusive = true }; launchSingleTop = true } }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text("Quick exit") }
             }
         }
         CameraPlaceholder(if (providerMode) "You" else "You", if (providerMode) "AO" else "R", Modifier.align(Alignment.TopEnd).padding(top = 70.dp, end = 16.dp).size(105.dp, 145.dp), dark = false)
