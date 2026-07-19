@@ -51,7 +51,7 @@ private fun AdminAction(icon: androidx.compose.ui.graphics.vector.ImageVector, t
 @Composable
 fun VerificationScreen(nav: NavHostController) {
     ScreenColumn {
-        BrandHeader("Verification review", nav::popBackStack)
+        BrandHeader("Verification review", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             VoiceLineCard { Row(verticalAlignment = Alignment.CenterVertically) { InitialsAvatar("AO", 60.dp); Spacer(Modifier.width(14.dp)); Column { Text("Amina Okafor", style = MaterialTheme.typography.titleLarge); Text("Nurse (SRH)", color = MutedText); Text("Applicant ID: PV-2025-0412", color = MutedText) } } }
             Spacer(Modifier.height(12.dp)); VoiceLineCard { VerificationRow("Professional certificate"); VerificationRow("Practice licence"); VerificationRow("Government ID"); VerificationRow("Proof of address") }
@@ -70,7 +70,7 @@ private fun VerificationRow(label: String) {
 @Composable
 fun SafetyCentreScreen(nav: NavHostController) {
     ScreenColumn {
-        BrandHeader("Safety centre", nav::popBackStack)
+        BrandHeader("Safety centre", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             Row(verticalAlignment = Alignment.CenterVertically) { Text("Active escalations", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f)); StatusPill("6", DangerRed) }
             Spacer(Modifier.height(16.dp))
@@ -95,7 +95,7 @@ private fun Escalation(level: String, alias: String, reason: String, time: Strin
 fun ServiceControlsScreen(nav: NavHostController) {
     val services = remember { mutableStateListOf(true, true, true, true) }
     ScreenColumn {
-        BrandHeader("Service controls", nav::popBackStack)
+        BrandHeader("Service controls", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             Text("Service availability", style = MaterialTheme.typography.headlineMedium); Text("Manage categories, providers and wait times.", color = MutedText)
             Spacer(Modifier.height(16.dp))

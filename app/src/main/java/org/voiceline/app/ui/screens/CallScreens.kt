@@ -32,7 +32,7 @@ import org.voiceline.app.ui.theme.*
 @Composable
 fun DeviceCheckScreen(nav: NavHostController) {
     ScreenColumn {
-        BrandHeader("Device check", nav::popBackStack)
+        BrandHeader("Device check", { nav.popBackStack() })
         Column(Modifier.padding(18.dp).verticalScroll(rememberScrollState())) {
             Text("Let's make sure everything is ready for your consultation.", color = MutedText)
             Spacer(Modifier.height(14.dp))
@@ -66,7 +66,7 @@ fun PermissionsScreen(nav: NavHostController) {
         nav.navigate(Routes.Waiting) { popUpTo(Routes.Permissions) { inclusive = true } }
     }
     ScreenColumn {
-        BrandHeader("Permissions needed", nav::popBackStack)
+        BrandHeader("Permissions needed", { nav.popBackStack() })
         Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("We need access to your camera and microphone", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
             Text("This helps you have a smooth, secure consultation with your provider.", color = MutedText, textAlign = TextAlign.Center)
@@ -88,7 +88,7 @@ fun WaitingRoomScreen(nav: NavHostController) {
     var seconds by remember { mutableIntStateOf(134) }
     LaunchedEffect(Unit) { while (true) { delay(1000); seconds++ } }
     ScreenColumn {
-        BrandHeader("Private waiting room", nav::popBackStack)
+        BrandHeader("Private waiting room", { nav.popBackStack() })
         Column(Modifier.fillMaxSize().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(32.dp))
             CircularProgressIndicator(color = LineCobalt, strokeWidth = 3.dp, modifier = Modifier.size(54.dp))
@@ -113,13 +113,18 @@ fun LiveCallScreen(nav: NavHostController, providerMode: Boolean) {
     var mic by remember { mutableStateOf(true) }
     var camera by remember { mutableStateOf(true) }
     var speaker by remember { mutableStateOf(true) }
+    var showMore by remember { mutableStateOf(false) }
     var seconds by remember { mutableIntStateOf(1122) }
     LaunchedEffect(Unit) { while (true) { delay(1000); seconds++ } }
     Box(Modifier.fillMaxSize().background(Color(0xFF171A21)).windowInsetsPadding(WindowInsets.safeDrawing)) {
         CameraPlaceholder(if (providerMode) "River23" else "Dr Amina Okafor", if (providerMode) "R" else "AO", Modifier.fillMaxSize(), dark = true)
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             StatusPill("Secure • Private", SuccessGreen)
-            Text("%02d:%02d".format(seconds / 60, seconds % 60), color = Color.White, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("%02d:%02d".format(seconds / 60, seconds % 60), color = Color.White, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.width(10.dp))
+                TextButton(onClick = { nav.navigate(Routes.Welcome) { popUpTo(nav.graph.id) { inclusive = true }; launchSingleTop = true } }, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text("Quick exit") }
+            }
         }
         CameraPlaceholder(if (providerMode) "You" else "You", if (providerMode) "AO" else "R", Modifier.align(Alignment.TopEnd).padding(top = 70.dp, end = 16.dp).size(105.dp, 145.dp), dark = false)
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(16.dp)) {
@@ -135,12 +140,16 @@ fun LiveCallScreen(nav: NavHostController, providerMode: Boolean) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 CallControl(if (mic) Icons.Outlined.Mic else Icons.Outlined.MicOff, "Mic", mic) { mic = !mic }
                 CallControl(if (camera) Icons.Outlined.Videocam else Icons.Outlined.VideocamOff, "Camera", camera) { camera = !camera }
-                CallControl(Icons.Outlined.VolumeUp, "Speaker", speaker) { speaker = !speaker }
-                CallControl(Icons.Outlined.ChatBubbleOutline, "Chat", true) { nav.navigate(Routes.Connection) }
-                if (providerMode) CallControl(Icons.Outlined.Shield, "Safety", true) { nav.navigate(Routes.Safety) }
+                CallControl(if (providerMode) Icons.Outlined.Description else Icons.Outlined.MoreHoriz, if (providerMode) "Notes" else "More", true) { if (providerMode) nav.navigate(Routes.Notes) else showMore = true }
                 CallControl(Icons.Filled.CallEnd, "End", false, DangerRed) { nav.navigate(if (providerMode) Routes.Notes else Routes.Complete) { popUpTo(if (providerMode) Routes.ProviderCall else Routes.LiveCall) { inclusive = true } } }
             }
         }
+        if (showMore) AlertDialog(
+            onDismissRequest = { showMore = false },
+            title = { Text("Consultation options") },
+            text = { Column { TextButton(onClick = { speaker = !speaker }) { Text(if (speaker) "Use earpiece" else "Use speaker") }; TextButton(onClick = { showMore = false; nav.navigate(Routes.Connection) }) { Text("Open private chat") }; TextButton(onClick = { showMore = false; nav.navigate(Routes.Safety) }) { Text("Safety support") } } },
+            confirmButton = { TextButton(onClick = { showMore = false }) { Text("Close") } }
+        )
     }
 }
 
@@ -177,7 +186,7 @@ fun SafetySupportScreen(nav: NavHostController) {
         CameraPlaceholder("Active consultation", "AO", Modifier.fillMaxSize(), dark = true)
         Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), color = Color.White) {
             Column(Modifier.padding(20.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { IconButton(nav::popBackStack) { Icon(Icons.Outlined.Close, "Close") } }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { IconButton({ nav.popBackStack() }) { Icon(Icons.Outlined.Close, "Close") } }
                 Text("Need support right now?", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Text("You're in control. Choose what feels right for you.", color = MutedText, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(18.dp))

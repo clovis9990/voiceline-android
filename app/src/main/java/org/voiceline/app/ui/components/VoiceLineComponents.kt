@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -17,29 +18,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.voiceline.app.ui.theme.*
+import org.voiceline.app.R
 
 @Composable
 fun VoiceLineLogo(modifier: Modifier = Modifier, compact: Boolean = false) {
-    Row(modifier = modifier, verticalAlignment = Alignment.Bottom) {
-        Text("Voice", fontSize = if (compact) 19.sp else 25.sp, fontWeight = FontWeight.Medium, color = VoiceBlack)
-        Box(
-            Modifier
-                .height(if (compact) 25.dp else 32.dp)
-                .width(if (compact) 20.dp else 25.dp)
-                .border(if (compact) 2.dp else 3.dp, LineCobalt)
-        ) {
-            Text("L", color = LineCobalt, fontSize = if (compact) 18.sp else 23.sp, modifier = Modifier.align(Alignment.CenterStart))
-        }
-        Box(Modifier.width(if (compact) 9.dp else 12.dp).height(if (compact) 25.dp else 32.dp)) {
-            Box(Modifier.width(if (compact) 6.dp else 8.dp).height(if (compact) 16.dp else 21.dp).background(LineCobalt).align(Alignment.BottomCenter))
-            Box(Modifier.size(if (compact) 6.dp else 8.dp).background(SignalYellow).align(Alignment.TopCenter))
-        }
-        Text("ne", fontSize = if (compact) 19.sp else 25.sp, fontWeight = FontWeight.Medium, color = VoiceBlack)
-    }
+    Image(
+        painter = painterResource(R.drawable.voiceline_wordmark),
+        contentDescription = "VoiceLine",
+        contentScale = ContentScale.Fit,
+        modifier = modifier.width(if (compact) 112.dp else 196.dp).height(if (compact) 32.dp else 54.dp)
+    )
 }
 
 @Composable
@@ -74,11 +68,12 @@ fun BrandHeader(
                 Text(title, style = MaterialTheme.typography.titleMedium)
             }
         }
-        Row(Modifier.fillMaxWidth().height(8.dp)) {
-            Box(Modifier.weight(1f).fillMaxHeight().background(LineCobalt))
+        Row(Modifier.fillMaxWidth().height(10.dp), verticalAlignment = Alignment.Top) {
+            Box(Modifier.width(10.dp).fillMaxHeight().background(LineCobalt))
+            Box(Modifier.weight(1f).height(6.dp).background(LineCobalt))
             Spacer(Modifier.width(10.dp))
-            Box(Modifier.size(8.dp).background(SignalYellow))
-            Spacer(Modifier.width(20.dp))
+            Box(Modifier.size(9.dp).background(SignalYellow))
+            Spacer(Modifier.width(18.dp))
         }
     }
 }
@@ -103,7 +98,17 @@ fun VoiceLineCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, 
 }
 
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun PrimaryButton(text: String, onClick: () -> Unit) {
+    PrimaryButton(text, onClick, Modifier, true)
+}
+
+@Composable
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier) {
+    PrimaryButton(text, onClick, modifier, true)
+}
+
+@Composable
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier, enabled: Boolean) {
     Button(
         onClick = onClick,
         enabled = enabled,
@@ -114,7 +119,12 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 }
 
 @Composable
-fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SecondaryButton(text: String, onClick: () -> Unit) {
+    SecondaryButton(text, onClick, Modifier)
+}
+
+@Composable
+fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier) {
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().height(52.dp),
@@ -160,4 +170,20 @@ fun ScreenColumn(content: @Composable ColumnScope.() -> Unit) {
         Modifier.fillMaxSize().background(Color.White).windowInsetsPadding(WindowInsets.safeDrawing),
         content = content
     )
+}
+
+@Composable
+fun BrandHero(eyebrow: String? = null, title: String, subtitle: String) {
+    Column(Modifier.fillMaxWidth()) {
+        if (eyebrow != null) Text(eyebrow.uppercase(), color = LineCobalt, style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(6.dp))
+        Text(title, style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(6.dp))
+        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MutedText)
+        Spacer(Modifier.height(14.dp))
+        Row(Modifier.fillMaxWidth().height(7.dp)) {
+            Box(Modifier.weight(1f).fillMaxHeight().background(LineCobalt))
+            Spacer(Modifier.width(10.dp)); Box(Modifier.size(7.dp).background(SignalYellow))
+        }
+    }
 }
