@@ -18,6 +18,10 @@ object Routes {
     const val Appointments = "client/appointments"
     const val Messages = "client/messages"
     const val Profile = "client/profile"
+    const val ConsultationChoice = "consultation/choice"
+    const val ConsultNow = "consultation/now"
+    const val ImmediateWaiting = "consultation/now/waiting"
+    const val BookLater = "consultation/schedule"
     const val DeviceCheck = "call/device-check"
     const val Permissions = "call/permissions"
     const val Waiting = "call/waiting"
@@ -40,12 +44,22 @@ object Routes {
 @Composable
 fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
     NavHost(navController = navController, startDestination = Routes.Splash) {
-        composable(Routes.Splash) { SplashScreen { navController.navigate(Routes.Welcome) { popUpTo(Routes.Splash) { inclusive = true } } } }
+        composable(Routes.Splash) {
+            SplashScreen {
+                navController.navigate(Routes.Welcome) {
+                    popUpTo(Routes.Splash) { inclusive = true }
+                }
+            }
+        }
         composable(Routes.Welcome) { WelcomeScreen(onContinue = { navController.navigate(Routes.Role) }) }
         composable(Routes.Role) {
             RoleScreen(
                 onRole = { navController.navigate(Routes.signIn(it)) },
-                onDemo = { navController.navigate(Routes.ClientHome) { popUpTo(Routes.Welcome) { inclusive = true } } }
+                onDemo = {
+                    navController.navigate(Routes.ClientHome) {
+                        popUpTo(Routes.Welcome) { inclusive = true }
+                    }
+                }
             )
         }
         composable(Routes.SignIn) { backStack ->
@@ -60,7 +74,9 @@ fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
                     UserRole.PROVIDER -> Routes.ProviderHome
                     UserRole.ADMIN -> Routes.AdminHome
                 }
-                navController.navigate(target) { popUpTo(Routes.Welcome) { inclusive = true } }
+                navController.navigate(target) {
+                    popUpTo(Routes.Welcome) { inclusive = true }
+                }
             }
         }
 
@@ -69,6 +85,10 @@ fun VoiceLineApp(navController: NavHostController = rememberNavController()) {
         composable(Routes.Appointments) { AppointmentsScreen(navController) }
         composable(Routes.Messages) { MessagesScreen(navController) }
         composable(Routes.Profile) { ProfileScreen(navController) }
+        composable(Routes.ConsultationChoice) { ConsultationChoiceScreen(navController) }
+        composable(Routes.ConsultNow) { ConsultNowScreen(navController) }
+        composable(Routes.ImmediateWaiting) { ImmediateWaitingScreen(navController) }
+        composable(Routes.BookLater) { BookLaterScreen(navController) }
         composable(Routes.DeviceCheck) { DeviceCheckScreen(navController) }
         composable(Routes.Permissions) { PermissionsScreen(navController) }
         composable(Routes.Waiting) { WaitingRoomScreen(navController) }
